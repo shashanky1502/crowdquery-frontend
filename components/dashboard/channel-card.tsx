@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { ExternalLink, LogOut, Loader2, Trash2 } from "lucide-react"
+import { ExternalLink, LogOut, Loader2, Trash2, User } from "lucide-react"
 import Link from "next/link"
 import type { Channel } from "@/types/api"
 import { HighlightedText } from "@/components/ui/highlighted-text"
@@ -88,12 +88,24 @@ export function ChannelCard({ channel, searchTerm, onChannelLeft, onChannelDelet
                             )}
                         </CardDescription>
                     </div>
-                    {channel.logoImageUrl && (
+                    {channel.logoImageUrl ? (
                         <img
-                            src={channel.logoImageUrl || "/placeholder.svg"}
+                            src={channel.logoImageUrl}
                             alt={channel.name}
                             className="h-10 w-10 rounded-full object-cover"
+                            onError={(e) => {
+                                e.currentTarget.onerror = null
+                                e.currentTarget.style.display = "none"
+                                const fallback = document.createElement("div")
+                                fallback.className = "h-10 w-10 rounded-full bg-muted flex items-center justify-center"
+                                fallback.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>`
+                                e.currentTarget.parentNode?.appendChild(fallback)
+                            }}
                         />
+                    ) : (
+                        <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center">
+                            <User className="h-4 w-4" />
+                        </div>
                     )}
                 </CardHeader>
                 <CardContent>
