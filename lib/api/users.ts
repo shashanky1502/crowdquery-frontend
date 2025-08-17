@@ -6,9 +6,22 @@ interface UpdateUsernameData {
 }
 
 export const userApi = {
-  async getMe(): Promise<User> {
-    return apiRequest<User>("/user/me");
-  },
+async getMe(): Promise<User> {
+  const response = await fetch("https://crowdquery.centralindia.cloudapp.azure.com/user/me", {
+    method: "GET",
+    credentials: "include", // ensures cookies are sent
+    headers: {
+      "Accept": "application/json",
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  const data: User = await response.json();
+  return data;
+},
 
   async getUserByUsername(username: string): Promise<Omit<User, "email">> {
     return apiRequest<Omit<User, "email">>(`/user/${username}`);
